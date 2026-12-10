@@ -123,7 +123,7 @@ test('home init scaffolds data; install renders rulebook, links, and never repla
   assert.equal(runHome('install').status, 0);
   const rulebook = await readFile(path.join(home, '.claude/CLAUDE.md'), 'utf8');
   assert.ok(rulebook.includes('# Personal\nUse metric units.'));
-  assert.ok(rulebook.includes('Ada') && rulebook.includes('(currently: Rust, Go)') && !rulebook.includes('{{'));
+  assert.ok(rulebook.includes('Ada') && rulebook.includes('(Languages currently in use: Rust, Go.)') && !rulebook.includes('{{'));
   assert.equal(await readFile(path.join(home, '.codex/AGENTS.md'), 'utf8'), rulebook);
   assert.ok(await readFile(path.join(home, '.agents/skills/vcharn/SKILL.md'), 'utf8'));
   assert.equal(await readFile(path.join(home, '.config/opencode/AGENTS.md'), 'utf8'), rulebook);
@@ -151,7 +151,7 @@ test('home defaults to ~/.vcharn/data and remembers a chosen data folder', async
   assert.match(runHome('install').data.error, /YOUR_NAME/);
   await writeFile(path.join(home, '.vcharn/data/vcharn-home.json'), JSON.stringify({ version: 1, vars: { YOUR_NAME: 'Ada', YOUR_LANGUAGES: 'Go' }, agents: [{ name: 'gemini', rulebook: '.gemini/GEMINI.md' }] }));
   assert.equal(runHome('install').status, 0);
-  assert.ok((await readFile(path.join(home, '.gemini/GEMINI.md'), 'utf8')).includes('(currently: Go)'));
+  assert.ok((await readFile(path.join(home, '.gemini/GEMINI.md'), 'utf8')).includes('(Languages currently in use: Go.)'));
   assert.ok(!(await readdir(home)).includes('.claude'));
   assert.equal(runHome('init', '--data', chosen).status, 0);
   assert.equal(JSON.parse(await readFile(path.join(home, '.vcharn/home.json'), 'utf8')).data, chosen);
@@ -182,7 +182,7 @@ test('home init --from clones a personal data repo into ~/.vcharn/data', async t
   assert.ok(await readFile(path.join(data, '.git/HEAD'), 'utf8'));
   assert.equal(runHome('init', '--from', repo).status, 1);
   assert.equal(runHome('install').status, 0);
-  assert.ok((await readFile(path.join(home, '.claude/CLAUDE.md'), 'utf8')).includes('(currently: Rust)'));
+  assert.ok((await readFile(path.join(home, '.claude/CLAUDE.md'), 'utf8')).includes('(Languages currently in use: Rust.)'));
 });
 
 test('portable memory, feature paths, prompt routing, and plan validation', async t => {
@@ -322,4 +322,20 @@ test('notes status flags references git cannot sync', async t => {
   await writeFile(path.join(data, 'refs/real.md'), 'inside\n');
   await symlink('real.md', path.join(data, 'refs/inline.md'));
   assert.ok(!runNotes('status').data.problems.some(p => p.kind === 'unsynced-reference'));
+});
+
+test('learning protocol stays consistent across rulebooks, learn-mode, and the wiki template', async () => {
+  const repo = fileURLToPath(new URL('..', import.meta.url));
+  const sections = ['Code shapes', 'Systems & platforms', 'CS & SWE theory', 'Product, money & ownership'];
+  const index = await readFile(path.join(repo, 'dev-knowledge/index.md'), 'utf8');
+  for (const s of sections) assert.ok(index.includes(`## ${s}`), s);
+  for (const file of ['dotfiles/CLAUDE.md', 'dotfiles/AGENTS.md', 'dotfiles/skills/learn-mode/SKILL.md']) {
+    const text = (await readFile(path.join(repo, file), 'utf8')).replace(/\s+/g, ' ');
+    assert.ok(text.includes('Code shapes / Systems & platforms / CS & SWE theory / Product, money & ownership'), file);
+    assert.ok(!/Language syntax|syntax-level reading fluency/.test(text), file);
+  }
+  for (const file of ['dotfiles/CLAUDE.md', 'dotfiles/AGENTS.md']) {
+    const text = (await readFile(path.join(repo, file), 'utf8')).replace(/\s+/g, ' ');
+    assert.ok(text.includes('1. **Consequences**') && text.includes('lead with consequences'), file);
+  }
 });

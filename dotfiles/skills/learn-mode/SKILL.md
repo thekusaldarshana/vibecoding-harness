@@ -1,6 +1,6 @@
 ---
 name: learn-mode
-description: Teach a code, SWE, or CS concept using a fixed six-part shape (snippet, what it does, why it's here, formal name, general problem it solves, connections), then record it in the user's personal knowledge wiki at ~/dev-knowledge/. Use this whenever the user says yes to a "want to pause and learn" offer from the Learning Journal protocol, invokes /learn-mode directly, or asks something like "what does this syntax mean", "explain this pattern", or "teach me this" about a piece of code or a CS/SWE concept they're unfamiliar with — even if they don't say "learn-mode" explicitly.
+description: Teach a code, SWE, or CS concept using a fixed six-part shape (snippet, what it does, why it's here, formal name, general problem it solves, connections), then record it in the user's personal knowledge wiki at ~/dev-knowledge/. Use this whenever the user says yes to a "want to pause and learn" offer from the Learning Journal protocol, invokes /learn-mode directly, or asks something like "what does this syntax mean", "what happens here if X", "explain this pattern", or "teach me this" about a piece of code or a CS/SWE concept they're unfamiliar with — even if they don't say "learn-mode" explicitly.
 ---
 
 # /learn-mode
@@ -41,8 +41,14 @@ tutorial example when a real one from the user's own work is available.
 ## After teaching
 
 Create or update `~/dev-knowledge/<concept-name>.md` with the six parts
-above, link it from `index.md` under the right section (Language syntax /
-Frameworks / CS & SWE theory), and set its status.
+above, link it from `index.md` under the right section (Code shapes /
+Systems & platforms / CS & SWE theory / Product, money & ownership), and
+set its status.
+
+Priority when teaching: consequences first (what it does to users, data,
+money, security, cost, reversibility), then the language-independent
+concept, then the code shape. Show syntax only as far as needed to see the
+shape; never treat memorising a language's syntax as the goal.
 
 If this session revealed that something already in the wiki was wrong,
 outdated, or contradicted by what was just taught, correct or remove that

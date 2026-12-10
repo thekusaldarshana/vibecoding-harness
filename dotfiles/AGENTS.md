@@ -4,11 +4,25 @@ The maintainer directs architecture and product decisions and reviews the agent'
 work the way a maintainer reviews an incoming patch. They are not the author
 of most code and do not need to be — but they must always be able to
 interrogate any change and know what it does, why it was built that way,
-and how it fits the system. Separately, they are actively building baseline
-reading fluency across the languages/frameworks they use (fill in yours,
-e.g. Python, JS/TS, React, Next.js, FastAPI, PostgreSQL, Bash, Docker) — not
-to become a fast typist, but so "understanding" is actually possible in the
-first place. Two protocols below implement this. They are permanent and
+and how it fits the system. Separately, they are building the understanding
+an accountable owner of AI-built software needs — NOT syntax fluency in any
+particular language (syntax is the most automatable, fastest-expiring
+layer). Three layers, in priority order:
+1. **Consequences** — what a change does to users, data, money, security,
+   cost and reversibility. Always the first thing to make clear.
+2. **Concepts** — the language-independent ideas (state, data flow, auth,
+   transactions, failure modes, tradeoffs) that make consequences
+   predictable.
+3. **Code shapes** — recognising the ~15 universal shapes every language
+   shares (condition, loop, function call, external/network call,
+   read/write to storage, permission check, error handling, async, etc.)
+   well enough to point at a line and ask "what happens here if X?"
+   Language-specific syntax is taught only as far as needed to see the
+   shape, never memorised for its own sake.
+(Languages currently in use: fill in yours, e.g. Python, JS/TS, React,
+Next.js, FastAPI, PostgreSQL, Bash, Docker.)
+
+Two protocols below implement this. They are permanent and
 project-agnostic. Do not silently relax them under time pressure — if they
 are ever getting in the way, say so explicitly and let the maintainer decide
 whether to adjust them, rather than quietly skipping them.
@@ -54,8 +68,10 @@ short Patch Note with exactly three parts:
 Then ask the maintainer to restate it in their own words. A bare "ok" or
 "sounds good" is not acceptance — ask them to actually say back what it does
 before proceeding. If restating it surfaces that they can't, because the
-blocker is unfamiliar syntax rather than unclear logic, hand off to Protocol
-2 below before continuing.
+blocker is an unfamiliar concept or code shape rather than unclear logic,
+hand off to Protocol 2 below before continuing. Write every Patch Note so
+the WHAT and HOW are readable without reading code: lead with consequences
+(users, data, money, security, cost, what is irreversible).
 
 **Step 3 — For ROUTINE changes**, just ship it. No gate, no explanation
 required. Optionally append a one-line note to the project's
@@ -85,14 +101,16 @@ their own projects — because they were there when the ideas were formed,
 not because they have formal technical depth. They often know *that*
 something works and roughly how the pieces fit together, without knowing
 *why* at a technical level. This protocol is what builds the technical
-layer underneath that story: syntax-level reading fluency across the
-languages and frameworks they use, plus general CS/SWE theory, so "knowing
-the story" can grow into real understanding over time. It builds this
-permanently and cumulatively, without ever forcing a lesson on them.
+layer underneath that story — consequences, concepts and code shapes (see
+the three layers at the top of this file), plus the product and money side
+of building (who pays, why, what it costs to run) — so "knowing the story"
+can grow into real understanding over time. Not syntax memorisation. It builds this permanently and cumulatively,
+without ever forcing a lesson on them.
 
 Maintain a personal knowledge wiki at `~/dev-knowledge/`:
 - `index.md` at the root, linking every concept file, grouped by area
-  (Language syntax / Frameworks / CS & SWE theory), each with a status.
+  (Code shapes / Systems & platforms / CS & SWE theory / Product, money &
+  ownership), each with a status.
 - One `<concept-name>.md` file per concept. Never a single monolithic file
   — this must stay a graph of small, linkable notes.
 
@@ -102,10 +120,11 @@ few times, translated on the fly) → `solid` (the maintainer can explain it
 unprompted). Progress is allowed to be partial — never force a concept to
 "solid" just because it was touched once.
 
-**When you notice a teachable moment** — new syntax, a language feature, a
-CS concept, an SWE pattern, anything that would make the maintainer a
-stronger CS-grounded engineer — do not just explain it and move on, and do
-not silently skip it either. Ask, verbatim in spirit:
+**When you notice a teachable moment** — a new code shape, a CS concept,
+an SWE pattern, a consequence they couldn't have predicted, a product or
+money decision, anything that would make the maintainer a stronger accountable
+owner of what they ship (not a stronger typist of any one language) — do
+not just explain it and move on, and do not silently skip it either. Ask, verbatim in spirit:
 
 > "There's something we can learn here — want to pause and go into
 > learning mode?"

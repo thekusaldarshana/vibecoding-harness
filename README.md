@@ -91,8 +91,10 @@ See [SETUP.md](SETUP.md) for installation and migration, and the
 
 ### The Maintainer Protocol
 
-Significant changes receive a short **WHAT / WHY / HOW** patch note and a
-request for the maintainer to restate their understanding. These include
+Significant changes receive a short **WHAT / WHY / HOW** patch note, written
+to lead with consequences (users, data, money, security, cost, what is
+irreversible) and readable without reading code, plus a request for the
+maintainer to restate their understanding. These include
 new modules, schema or data-flow changes, core logic, auth, new patterns,
 and anything the maintainer flags as unclear. The agent finishes authorized
 implementation and verification before requesting that checkpoint.
@@ -109,6 +111,10 @@ can adjust the workflow.
 Learning is optional and stays in the current project session. When invited,
 `learn-mode` teaches six parts: the real snippet, what it does, its purpose
 here, formal name, general problem, and connections to earlier concepts.
+Lessons put consequences first (users, data, money, security, cost,
+reversibility), then language-independent concepts, then the universal code
+shapes every language shares. Syntax appears only as far as needed to see
+the shape; the goal is accountable ownership, not syntax fluency.
 
 The stronger version traces actual runtime mechanics and researches design
 intent from available sources. It distinguishes historical evidence from
@@ -213,8 +219,8 @@ Evidence is ignored by git; review handoffs before sharing them.
 
 ## Customisation
 
-Edit installed `.vcharn/AGENTS.md` for review preferences and learning
-languages. Adapt control tools and feature maps to your actual app. The
+Edit installed `.vcharn/AGENTS.md` for review preferences and the
+languages in use. Adapt control tools and feature maps to your actual app. The
 global `dotfiles/CLAUDE.md` template uses `{{...}}` placeholders that
 `vcharn home install` fills from your personal data folder; the shared project
 protocol uses “the maintainer” directly.
