@@ -15,4 +15,4 @@ constraints, decisions with sources, changed files, commands and evidence,
 blocked or unfinished work, and a concrete next step. Save it with
 `vcharn checkpoint --file <note.md>` or under `.vcharn/memory/` directly.
 Keep secrets, raw transcripts, and unrelated personal information out.
-Do not fabricate completed work or a maintainer restatement.
+Do not fabricate completed work or unverified outcomes.

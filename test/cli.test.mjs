@@ -337,5 +337,11 @@ test('learning protocol stays consistent across rulebooks, learn-mode, and the w
   for (const file of ['dotfiles/CLAUDE.md', 'dotfiles/AGENTS.md']) {
     const text = (await readFile(path.join(repo, file), 'utf8')).replace(/\s+/g, ' ');
     assert.ok(text.includes('1. **Consequences**') && text.includes('lead with consequences'), file);
+    assert.ok(text.includes('Concept spotted'), file);
+    assert.ok(!/Step 5 — Drift check|A bare "ok"|actually say back/i.test(text), file);
+  }
+  for (const file of ['dotfiles/CLAUDE.md', 'dotfiles/AGENTS.md', 'dotfiles/skills/vcharn/SKILL.md', 'dotfiles/skills/learn-mode/SKILL.md']) {
+    const text = (await readFile(path.join(repo, file), 'utf8')).replace(/\s+/g, ' ');
+    assert.ok(!/restatement checkpoint|restatement exercise|say back what it does/i.test(text), file);
   }
 });

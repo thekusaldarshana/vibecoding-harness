@@ -4,8 +4,9 @@ vcharn combines portable agent instructions with a small dependency-free
 Node.js CLI. Useful contributions improve real verification, evidence-backed
 investigation, maintainers' understanding, and cross-agent portability.
 
-Keep the Maintainer Protocol's significant-change restatement checkpoint
-and the Learning Journal's optional six-part lessons. Explain intentional
+Keep the Maintainer Protocol non-blocking (concise WHAT / WHY / HOW notes for
+genuinely significant changes, never restatement quizzes) and the Learning
+Journal's optional, intuition-first six-part lessons. Explain intentional
 changes to those behaviors. Explicit user instructions take precedence over
 the default protocols.
 

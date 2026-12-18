@@ -91,37 +91,34 @@ See [SETUP.md](SETUP.md) for installation and migration, and the
 
 ### The Maintainer Protocol
 
-Significant changes receive a short **WHAT / WHY / HOW** patch note, written
-to lead with consequences (users, data, money, security, cost, what is
-irreversible) and readable without reading code, plus a request for the
-maintainer to restate their understanding. These include
-new modules, schema or data-flow changes, core logic, auth, new patterns,
-and anything the maintainer flags as unclear. The agent finishes authorized
-implementation and verification before requesting that checkpoint.
+Genuinely significant architectural or behavioral changes (new subsystems,
+schema or data-flow shifts, security/auth boundaries, irreversible operations,
+wide-blast-radius tradeoffs) receive a concise **WHAT / WHY / HOW** patch note
+leading with consequences (users, data, money, security, cost, reversibility)
+and readable without reading code, appended to `MAINTAINER_LOG.md` as an
+architectural memory log.
 
-Routine changes proceed without a gate. After five consecutive routine
-changes, the agent offers a brief zoom-out. Significant checkpoints and the
-maintainer's actual words go in `MAINTAINER_LOG.md`. Pending restatements
-stay pending; agents must never fabricate them. These are instructions,
-not a hook that mechanically blocks commits. Explicit user preferences
-can adjust the workflow.
+Routine feature edits, refactors, bug fixes, styling, copy, and clearly
+specified tasks ship directly with no gate and no log spam. Agents never block
+on comprehension quizzes or ask the maintainer to restate their own plans or
+patch notes. Explicit user instructions always take precedence.
 
 ### The Learning Journal
 
-Learning is optional and stays in the current project session. When invited,
-`learn-mode` teaches six parts: the real snippet, what it does, its purpose
-here, formal name, general problem, and connections to earlier concepts.
-Lessons put consequences first (users, data, money, security, cost,
-reversibility), then language-independent concepts, then the universal code
-shapes every language shares. Syntax appears only as far as needed to see
-the shape; the goal is accountable ownership, not syntax fluency.
+Learning is optional, non-blocking, and focused on real CS and SWE intuition —
+data structures, algorithms, cost of growth, systems and distributed-systems
+ideas, failure modes, and tradeoffs grounded in the code you are actually
+building. When real work touches a worthwhile concept, the agent shares a
+crisp 2–3 sentence intuitive spark inline and offers `/learn-mode` if you want
+to unpack it further.
 
-The stronger version traces actual runtime mechanics and researches design
-intent from available sources. It distinguishes historical evidence from
-inference, explains relevant alternatives, and offers a short prediction or
-restatement exercise. Notes accumulate in `~/dev-knowledge/`, with status
-`unseen` → `introduced` → `practiced` → `solid` based on demonstrated
-understanding. The CLI does not create or alter that personal wiki.
+When invited, `learn-mode` teaches in six parts: the real snippet, an intuitive
+mental model of what it does, its purpose and consequences here, its formal
+CS/SWE name and theory, the general problem with tradeoffs and alternatives,
+and connections to earlier wiki notes. Syntax appears only as far as needed to
+see the shape; there are no quizzes or restatement homework. Notes accumulate
+in `~/dev-knowledge/` with status `unseen` → `introduced` → `practiced` →
+`solid`. The CLI does not create or alter that personal wiki.
 
 ### Personal notes and the wiki
 
@@ -213,7 +210,7 @@ Evidence is ignored by git; review handoffs before sharing them.
 
 ## Examples
 
-- [Maintainer log](examples/MAINTAINER_LOG.md) with sample patch notes and restatements.
+- [Maintainer log](examples/MAINTAINER_LOG.md) with sample architectural patch notes.
 - [Concept note](examples/dev-knowledge/token-bucket-algorithm.md) in the six-part shape.
 - [CLI reference](docs/cli.md) with verification and plan JSON examples.
 

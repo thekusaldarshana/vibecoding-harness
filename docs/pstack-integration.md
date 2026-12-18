@@ -20,8 +20,9 @@ pstack plugin or claim to reproduce all of its skills or playbooks.
 | Multi-phase plan | Proof per task and `vcharn plan check` |
 | Technical writing | Purpose-based writing reference; existing readme-craft for READMEs |
 
-The Maintainer Protocol remains central: significant work gets WHAT / WHY /
-HOW and a restatement checkpoint. Learning stays optional. Verification and
+The Maintainer Protocol stays lightweight and non-blocking: genuinely
+significant work gets a concise WHAT / WHY / HOW note without restatement
+quizzes. Learning stays optional and intuition-first. Verification and
 historical research strengthen what the maintainer reviews and learns.
 
 The CLI is the reusable tooling layer; the agent supplies judgment. Project

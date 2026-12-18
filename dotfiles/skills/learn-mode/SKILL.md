@@ -1,6 +1,6 @@
 ---
 name: learn-mode
-description: Teach a code, SWE, or CS concept using a fixed six-part shape (snippet, what it does, why it's here, formal name, general problem it solves, connections), then record it in the user's personal knowledge wiki at ~/dev-knowledge/. Use this whenever the user says yes to a "want to pause and learn" offer from the Learning Journal protocol, invokes /learn-mode directly, or asks something like "what does this syntax mean", "what happens here if X", "explain this pattern", or "teach me this" about a piece of code or a CS/SWE concept they're unfamiliar with — even if they don't say "learn-mode" explicitly.
+description: Teach a CS, SWE, or systems concept intuitively using real code in a crisp six-part shape (snippet, intuitive mental model, why it's here & consequences, formal name & theory, general problem & tradeoffs, wiki connections), then record it in the user's personal knowledge wiki at ~/dev-knowledge/. Use whenever the user says yes to a learning spark, invokes /learn-mode directly, or asks to explain or teach a concept, pattern, algorithm, data structure, or systems idea — without quizzing them or asking for restatements.
 ---
 
 # /learn-mode
@@ -18,7 +18,7 @@ description: Teach a code, SWE, or CS concept using a fixed six-part shape (snip
    claims. Use the vcharn investigation reference if installed, or perform
    that research directly. Do not require connectors or subagents.
 3. Teach it right here, in whichever session or project raised the
-   question. Do not offer to switch to a separate `~/dev-knowledge`
+   concept. Do not offer to switch to a separate `~/dev-knowledge`
    session — that costs the exact code context that made this worth
    teaching, and buys nothing: reading and writing `~/dev-knowledge/`
    files by absolute path works the same regardless of which directory
@@ -26,12 +26,18 @@ description: Teach a code, SWE, or CS concept using a fixed six-part shape (snip
 
 ## The teaching shape — always these six parts, in this order
 
-1. **The snippet** — the actual code or example that raised this, verbatim.
-2. **What it does** — plainly, functionally.
-3. **Its purpose here** — why this specific snippet needed it.
-4. **Its name** — the formal term, so it's searchable independently later.
-5. **The problem it solves** — the general class of problem, beyond this
-   one snippet.
+1. **The snippet** — the actual code or real situation in the codebase that
+   raised this, verbatim.
+2. **What it does (intuition first)** — the mental model in plain language:
+   what is actually happening and *why the idea is clever or important*.
+3. **Its purpose here** — why this specific code needed it, leading with
+   consequences (users, data, money, security, cost, reversibility) and what
+   breaks without it.
+4. **Its name** — the formal CS/SWE term and underlying theory, so it's
+   searchable independently later.
+5. **The problem it solves** — the general class of problem beyond this
+   snippet, the core tradeoff, and at least one plausible alternative (when
+   evidence supports it).
 6. **What it connects to** — named links to related concepts already in
    the wiki.
 
@@ -46,27 +52,29 @@ Systems & platforms / CS & SWE theory / Product, money & ownership), and
 set its status.
 
 Priority when teaching: consequences first (what it does to users, data,
-money, security, cost, reversibility), then the language-independent
-concept, then the code shape. Show syntax only as far as needed to see the
-shape; never treat memorising a language's syntax as the goal.
+money, security, cost, reversibility), then the language-independent CS/SWE
+concept and intuition, then the universal code shape. Show syntax only as far
+as needed to see the shape; never treat memorising a language's syntax as the
+goal.
 
 If this session revealed that something already in the wiki was wrong,
 outdated, or contradicted by what was just taught, correct or remove that
 material now. Never leave an old and a new version of the same
 understanding sitting side by side.
 
+## Strengthen the mental model (without quizzing)
 
-## Strengthen the mental model
+Keep the six-part shape crisp and energizing. Show a small concrete trace,
+scale comparison (e.g. 100 items vs 100,000 items), or runnable experiment
+when it makes the intuition click immediately; report only results you
+actually observed.
 
-Keep the six-part shape. Within "purpose here" and "problem it solves",
-explain the relevant tradeoff and one plausible alternative when evidence
-supports it. Show a small trace or runnable experiment if it clarifies the
-mechanics; report only results you actually observed.
-
-Offer a brief prediction or restatement exercise after teaching, without
-forcing one. Advance status from the maintainer's demonstrated understanding,
-not the agent's confidence or the number of explanations. Link prior notes
-and record source paths and the date so examples can be rechecked later.
-Keep the personal concept wiki separate from project session handoffs and
-feature maps. If the wiki is inaccessible, teach inline and report the
-unsaved note; do not claim it was written or silently choose a new location.
+**Never quiz the user or ask them to restate the explanation in their own
+words.** Treat them as a sharp peer exploring great CS and SWE ideas — invite
+natural follow-up curiosity if relevant, never assign homework. Advance status
+honestly over time as the concept recurs naturally across sessions, not from
+one-off prompts. Link prior notes and record source paths and the date so
+examples can be rechecked later. Keep the personal concept wiki separate from
+project session handoffs and feature maps. If the wiki is inaccessible, teach
+inline and report the unsaved note; do not claim it was written or silently
+choose a new location.

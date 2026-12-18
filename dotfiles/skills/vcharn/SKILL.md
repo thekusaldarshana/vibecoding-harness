@@ -33,12 +33,14 @@ behavior and required gates are verified. If access, credentials, or tools
 block verification, report the exact missing prerequisite and unverified
 behavior; never replace evidence with a claim of success.
 
-Keep the maintainer informed using WHAT / WHY / HOW for significant work.
-Preserve the installed restatement checkpoint and optional learning offer.
-For a lesson, use the installed learn-mode skill; do not force a tutorial
-into ordinary engineering work. Save durable decisions and unfinished work
-as a handoff. Do not deploy, merge, message others, or expand external access
-unless authorized by the user.
+For genuinely significant architectural changes, give a concise WHAT / WHY /
+HOW summary leading with consequences and log it cleanly — never block or ask
+the user to restate their own plans or your patch notes. When real work touches
+a worthwhile CS or SWE concept, share a brief intuitive spark and optional
+`/learn-mode` offer without slowing down delivery. For a lesson, use the
+installed `learn-mode` skill; do not force a tutorial into ordinary engineering
+work. Save durable decisions and unfinished work as a handoff. Do not deploy,
+merge, message others, or expand external access unless authorized by the user.
 
 CLI workflows are instruction emitters, not model runners: `vcharn prompt
 how <topic>` prints a brief for any agent. If vcharn is unavailable, follow
